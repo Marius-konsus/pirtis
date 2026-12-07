@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pirtis Romainiuose</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ramus, tikslus, šiltas – lyg architektų studijos projekto pristatymas
+   IDEA: tamsus „vakaro“ pristatymas, kuriame pirtis šviečia kaip tikra
+   PICTURE: per visą ekraną vakaro vizualizacija, po jos 360° turas su matmenimis
+   COLOUR and TYPE: anglies juoda, termomedžio gintaras, šilta balta; Manrope
+   LAYOUT: pilno pločio hero, skaičių juosta, galerija, turas, planas, sąmata, kortelės */
+:root{color-scheme:dark;--bg:#0f1011;--bg2:#16181a;--card:#1c1f22;--line:#2c3034;--ink:#f2efe9;--mute:#9da3a8;--acc:#d9a066;--wood:#c08a55}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.5vw,54px);font-weight:800}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+a{color:var(--acc)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,18px)}
+.sec{padding:clamp(56px,8vw,104px) 0 0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:0 0 14px}
+.lead{color:var(--mute);font-size:clamp(16px,1.6vw,19px);max-width:62ch;margin:16px 0 0}
+.mute{color:var(--mute)}
+section[id]{scroll-margin-top:70px}
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(15,16,17,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{font-weight:800;letter-spacing:-.02em;white-space:nowrap;color:var(--ink);text-decoration:none}
+.links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;color:var(--ink);opacity:.8;text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px;border-radius:8px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+.links a:hover,.links a:focus-visible{opacity:1;background:rgba(255,255,255,.08);outline:none}
+@media(max-width:760px){.brand{display:none}.links{margin-left:0}}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;background:#000}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 30%,rgba(0,0,0,.15) 55%,rgba(15,16,17,.96) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(36px,6vw,72px)}
+.hero h1{font-size:clamp(44px,8vw,112px);font-weight:800;letter-spacing:-.04em;max-width:12ch}
+.hero p{font-size:clamp(17px,1.8vw,21px);max-width:54ch;color:#ddd8d0;margin:18px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:700 15px Manrope,sans-serif;text-decoration:none;border:1px solid rgba(255,255,255,.3);color:#fff;background:rgba(255,255,255,.06);backdrop-filter:blur(6px);cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#1a1209}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg)}
+.stats div{padding:22px max(2vw,14px);border-right:1px solid var(--line)}.stats div:last-child{border-right:0}
+.stats b{display:block;font-size:clamp(24px,3vw,38px);font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.stats span{font-size:13px;color:var(--mute)}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{border-bottom:1px solid var(--line)}.stats div:last-child{grid-column:1/-1}}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:36px}
+.shot{position:relative;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--card);cursor:zoom-in;aspect-ratio:4/3}
+.shot.big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.shot:hover img{transform:scale(1.04)}
+.shot span{position:absolute;left:12px;bottom:12px;font:600 13px Manrope,sans-serif;color:#fff;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);padding:5px 10px;border-radius:999px}
+.shot:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:820px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+dialog.lb{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;color:#fff}
+dialog.lb::backdrop{background:rgba(0,0,0,.92)}
+.lb figure{margin:0;height:100%;display:grid;grid-template-rows:1fr auto;place-items:center;padding:56px 12px 12px}
+.lb img{max-width:100%;max-height:calc(100vh - 120px);border-radius:8px}
+.lb figcaption{padding:12px;font-weight:600}
+.lb .x,.lb .pv,.lb .nx{position:absolute;min-width:48px;min-height:48px;border-radius:999px;border:0;background:rgba(255,255,255,.12);color:#fff;font:700 20px Manrope,sans-serif;cursor:pointer}
+.lb .x{top:10px;right:10px}.lb .pv{left:10px;top:50%}.lb .nx{right:10px;top:50%}
+/* tour */
+.tour{position:relative;margin-top:36px;height:min(78vh,760px);min-height:440px;border-radius:18px;overflow:hidden;background:#000;user-select:none;-webkit-user-select:none}
+.tour.max{position:fixed;inset:0;z-index:100;height:100%;border-radius:0;margin:0}
+.tour canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.tour canvas:active{cursor:grabbing}
+.tour .hud{position:absolute;pointer-events:none;inset:0}
+.room{position:absolute;left:14px;top:14px;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);padding:8px 14px;border-radius:12px;font-weight:700}
+.room small{display:block;font-weight:500;color:#cfcac2;font-size:12px}
+.tools{position:absolute;right:14px;top:14px;display:flex;gap:8px;pointer-events:auto}
+.tools button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.55);backdrop-filter:blur(8px);color:#fff;font:700 13px Manrope,sans-serif;cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--acc);color:#1a1209;border-color:var(--acc)}
+.mini{position:absolute;left:14px;bottom:14px;width:min(260px,44%);background:rgba(0,0,0,.6);backdrop-filter:blur(8px);border-radius:12px;padding:8px;pointer-events:auto}
+.mini svg{display:block;width:100%;height:auto}
+.mini .pt{cursor:pointer}
+.dim{position:absolute;transform:translate(-50%,-50%);background:#fff;color:#111;font:800 13px Manrope,sans-serif;padding:3px 8px;border-radius:6px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.dim.note{background:rgba(0,0,0,.72);color:#fff;font-weight:600;border:1px solid rgba(255,255,255,.35)}
+.hot{position:absolute;transform:translate(-50%,-120%);pointer-events:auto;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;font:700 13px Manrope,sans-serif;padding:8px 14px;min-height:40px;cursor:pointer;white-space:nowrap}
+.hot:hover,.hot:focus-visible{background:var(--acc);color:#1a1209;outline:none}
+.fade{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .35s;pointer-events:none}
+.tmsg{position:absolute;inset:0;display:grid;place-items:center;color:#ccc;pointer-events:none}.tmsg[hidden],[hidden]{display:none!important}
+.thint{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:600px){.mini{width:150px}.tools button{padding:0 11px}}
+/* plan */
+.split{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:36px;align-items:start}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.panel{background:#f4f1ec;color:#1d2023;border-radius:18px;padding:clamp(14px,2vw,26px);--ink:#1d2023;--mute:#6b7075;--card:#fff;--acc:#b4521f;--line:#d6d3cc}
+.panel svg{width:100%;height:auto;display:block}
+.panel svg text{font-family:Manrope,sans-serif;fill:var(--ink)}
+.rooms{display:grid;gap:10px}
+.rm{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.rm b{font-size:26px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.rm span{color:var(--mute);font-size:14px}
+.rm h3{margin-bottom:2px}
+.notes{padding-left:20px;color:#d5d1ca}.notes li{margin:0 0 10px}
+/* budget */
+.budget{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);margin-top:36px}
+@media(max-width:900px){.budget{grid-template-columns:minmax(0,1fr)}}
+.total{background:linear-gradient(160deg,#2a1f15,#18140f);border:1px solid #3d2f22;border-radius:18px;padding:28px}
+.total .big{font-size:clamp(48px,7vw,84px);font-weight:800;letter-spacing:-.04em;line-height:1;margin:6px 0 14px;white-space:nowrap}
+.total dl{display:grid;grid-template-columns:auto auto;gap:8px 16px;margin:18px 0 0;font-size:15px}
+.total dt{color:var(--mute)}.total dd{margin:0;text-align:right;font-weight:700}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 6.5em;gap:12px;align-items:center;font-size:14px;padding:2px 0;border-radius:6px}
+.bar:hover{background:rgba(255,255,255,.04)}
+.bl{color:#d5d1ca;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt{height:14px;position:relative}
+.bt i{position:absolute;left:0;top:0;bottom:0;background:var(--wood);border-radius:0 4px 4px 0}
+.bv{text-align:right;font-weight:700;white-space:nowrap}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 6em}.bt{grid-column:1/-1;order:3}}
+.dets{margin-top:36px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;gap:16px;padding:18px 4px;cursor:pointer;font-weight:700;font-size:17px;list-style:none;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--acc);font-size:22px;line-height:1;margin-left:8px}
+details[open] summary::after{content:"–"}
+summary span{flex:1}
+.tw{overflow-x:auto;padding-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+td.n,th.n{text-align:right;white-space:nowrap}
+td small{display:block;color:var(--mute);font-size:12px}
+.fine{font-size:13px;color:var(--mute);margin-top:14px}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px;margin-top:36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card p{margin:0;color:#cdc8c1;font-size:15px;flex:1}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;color:var(--acc);background:rgba(217,160,102,.1);padding:4px 10px;border-radius:999px}
+.builder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:36px}
+@media(max-width:820px){.builder{grid-template-columns:minmax(0,1fr)}}
+.builder .card ul{margin:0;padding-left:18px;color:#cdc8c1;font-size:15px}.builder li{margin-bottom:8px}
+footer{margin-top:clamp(64px,10vw,128px);border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);font-size:13px}
+@media print{.nav,.tour,.cta,.thint{display:none}body{background:#fff;color:#000}.hero{min-height:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot img{transition:none}}
+</style>
+</head>
+<body>
+<nav class="nav" id="nav"><div class="wrap">
+  <a class="brand" href="#top">Pirtis · Romainiai</a>
+  <div class="links"><a href="#vizualizacijos">Vizualizacijos</a><a href="#turas">3D turas</a><a href="#planas">Planas</a><a href="#samata">Sąmata</a><a href="#konstrukcijos">Konstrukcijos</a><a href="#statybininkui">Statybininkui</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <img src="img/4-iejimas-vakare.jpg" alt="Pirtis vakare, apšviestas įėjimas su apsipylimo kibiru">
+  <div class="wrap">
+    <p class="eyebrow">Eskizinis projektas · 2026 m. gruodis</p>
+    <h1>Pirtis kieme, Romainiuose</h1>
+    <p>Kompaktiška elektrinė pirtis 4–6 žmonėms: priepirtis, garinė su langu priešais gultus ir dušas po vienu grafitiniu stogu. Prie įėjimo dengta niša su apsipylimo kibiru.</p>
+    <div class="cta"><a class="btn pri" href="#turas">Pasivaikščioti 3D ture</a><a class="btn" href="#samata">Sąmata ≈ 16 871 €</a></div>
+  </div>
+</header>
+<div class="stats">
+  <div><b>6,0 × 3,6 m</b><span>išoriniai matmenys</span></div>
+  <div><b>21,6 m²</b><span>užstatymo plotas</span></div>
+  <div><b>4–6</b><span>vietos garinėje</span></div>
+  <div><b>9 kW</b><span>elektrinis šildytuvas</span></div>
+  <div><b>≈ 16 871 €</b><span>medžiagos su PVM</span></div>
+</div>
+
+<main>
+<section class="sec" id="vizualizacijos"><div class="wrap">
+  <p class="eyebrow">Vizualizacijos</p>
+  <h2>Taip pirtis atrodys jūsų kieme</h2>
+  <p class="lead">Lauko vaizdai sumontuoti į tikras drono nuotraukas, interjeras atvaizduotas pagal planą su tikrais matmenimis ir medžiagomis.</p>
+  <div class="gal"><button class="shot big" data-i="0" type="button"><img src="img/5-kiemas-is-namo-puses.jpg" alt="Kiemas iš namo pusės (jūsų nuotrauka)" loading="eager"><span>Kiemas iš namo pusės (jūsų nuotrauka)</span></button><button class="shot" data-i="1" type="button"><img src="img/4-iejimas-vakare.jpg" alt="Įėjimas vakare" loading="eager"><span>Įėjimas vakare</span></button><button class="shot" data-i="2" type="button"><img src="img/3-iejimas-diena.jpg" alt="Įėjimas ir apsipylimo vieta" loading="eager"><span>Įėjimas ir apsipylimo vieta</span></button><button class="shot" data-i="3" type="button"><img src="img/1-drono-vaizdas-is-kiemo.jpg" alt="Iš drono, kiemo pusė" loading="lazy"><span>Iš drono, kiemo pusė</span></button><button class="shot" data-i="4" type="button"><img src="img/2-drono-vaizdas-is-sklypo-galo.jpg" alt="Iš drono, nuo sklypo galo" loading="lazy"><span>Iš drono, nuo sklypo galo</span></button><button class="shot" data-i="5" type="button"><img src="img/int-1-garine.jpg" alt="Garinė" loading="lazy"><span>Garinė</span></button><button class="shot" data-i="6" type="button"><img src="img/int-2-garines-gultai.jpg" alt="Garinės gultai" loading="lazy"><span>Garinės gultai</span></button><button class="shot" data-i="7" type="button"><img src="img/int-3-vaizdas-nuo-gultu.jpg" alt="Vaizdas nuo gultų" loading="lazy"><span>Vaizdas nuo gultų</span></button><button class="shot" data-i="8" type="button"><img src="img/int-4-priepirtis.jpg" alt="Priepirtis" loading="lazy"><span>Priepirtis</span></button></div>
+</div></section>
+
+<section class="sec" id="turas"><div class="wrap">
+  <p class="eyebrow">3D turas</p>
+  <h2>Pasivaikščiokite viduje</h2>
+  <p class="lead">Tempkite vaizdą, kad apsidairytumėte, spauskite mygtukus ant grindų arba taškus plane, kad pereitumėte į kitą vietą. „Matmenys“ parodo sienų, langų ir gultų dydžius.</p>
+  <div class="tour" id="tour">
+    <div class="tmsg" id="tmsg">Kraunamas turas…</div>
+    <div class="hud" id="hud"></div>
+    <div class="room" id="room"></div>
+    <div class="tools"><button id="bDim" type="button" aria-pressed="true">Matmenys</button><button id="bMax" type="button" aria-pressed="false">Per visą ekraną</button></div>
+    <div class="mini" id="mini"></div>
+    <div class="fade" id="fade"></div>
+  </div>
+  <p class="thint">Vaizdą galima artinti pelės ratuku arba dviem pirštais. Matmenys yra vidaus, nuo apdailos iki apdailos.</p>
+</div></section>
+
+<section class="sec" id="planas"><div class="wrap">
+  <p class="eyebrow">Planas</p>
+  <h2>Trys patalpos, 18,2 m² viduje</h2>
+  <div class="split">
+    <div class="panel"><svg viewBox="-150 -230 900 700" role="img" aria-label="Pirties planas">
+        <defs>
+          <pattern id="hb" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#b07a45" stroke-width="2"/></pattern>
+          <marker id="tk" viewBox="-5 -5 10 10" markerWidth="10" markerHeight="10" orient="auto"><line x1="-4" y1="4" x2="4" y2="-4" stroke="currentColor" stroke-width="1.6"/></marker>
+        </defs>
+        <g color="currentColor" style="color:var(--ink)">
+        <!-- stogo iškyša -->
+        <rect x="-10" y="-120" width="620" height="490" fill="none" stroke="var(--mute)" stroke-dasharray="10 7"/>
+        <text x="600" y="-128" font-size="17" text-anchor="end" style="fill:var(--mute)">stogo kontūras</text>
+        <rect x="40" y="-120" width="250" height="118" fill="#b07a45" opacity=".14"/>
+        <text x="60" y="-88" font-size="18">Dengta niša, termomedžio grindinys</text>
+        <circle cx="245" cy="-48" r="24" fill="none" stroke="var(--acc)" stroke-width="3"/>
+        <text x="200" y="-48" font-size="17" text-anchor="end" style="fill:var(--acc)">kibiras + trapas</text>
+        <rect x="380" y="-50" width="200" height="40" fill="none" stroke="#b07a45" stroke-width="2"/>
+        <text x="480" y="-62" font-size="17" text-anchor="middle">Suoliukas atvėsti</text>
+        <!-- išorinės sienos -->
+        <path d="M0 0H100M190 0H385M560 0H600V360H0V0" fill="none" stroke="var(--ink)" stroke-width="15" stroke-linejoin="miter" transform="translate(0,0)"/>
+        <path d="M0 0H600V360H0Z" fill="none" stroke="var(--ink)" stroke-width="1"/>
+        <!-- angos: lauko durys, langai -->
+        <text x="555" y="24" font-size="13" text-anchor="end" style="fill:var(--mute)">langas 1750 × 1550</text>
+        <rect x="100" y="-8" width="90" height="16" fill="var(--card)"/>
+        <path d="M100 7 A90 90 0 0 1 190 97" fill="none" stroke="var(--ink)" stroke-width="1.4"/><line x1="100" y1="7" x2="100" y2="97" stroke="var(--ink)" stroke-width="2.4"/>
+        <rect x="385" y="-8" width="175" height="16" fill="var(--card)" stroke="var(--ink)"/><line x1="385" y1="0" x2="560" y2="0" stroke="var(--ink)"/>
+        <rect x="-8" y="90" width="16" height="160" fill="var(--card)" stroke="var(--ink)"/><line x1="0" y1="90" x2="0" y2="250" stroke="var(--ink)"/>
+        <rect x="460" y="352" width="80" height="16" fill="var(--card)" stroke="var(--ink)"/><line x1="460" y1="360" x2="540" y2="360" stroke="var(--ink)"/>
+        <!-- pertvaros -->
+        <path d="M310 7V90M310 160V250M310 320V353M315 225H593" fill="none" stroke="var(--ink)" stroke-width="10"/>
+        <path d="M310 90 A70 70 0 0 0 240 160" fill="none" stroke="var(--ink)" stroke-width="1.4"/><line x1="310" y1="90" x2="240" y2="90" stroke="var(--ink)" stroke-width="2.4"/>
+        <path d="M310 250 A70 70 0 0 0 240 320" fill="none" stroke="var(--ink)" stroke-width="1.4"/><line x1="310" y1="250" x2="240" y2="250" stroke="var(--ink)" stroke-width="2.4"/>
+        <!-- garinė įranga -->
+        <rect x="330" y="10" width="45" height="32" fill="#555" stroke="var(--ink)"/><text x="352" y="31" font-size="13" text-anchor="middle" style="fill:#fff">ŠK</text>
+        <rect x="395" y="165" width="198" height="55" fill="url(#hb)" stroke="#b07a45"/>
+        <rect x="525" y="55" width="68" height="110" fill="url(#hb)" stroke="#b07a45"/>
+        <rect x="395" y="115" width="130" height="50" fill="#b07a45" opacity=".18" stroke="#b07a45"/>
+        <path d="M480 160V30" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#tk)"/><text x="470" y="40" font-size="14" text-anchor="end" style="fill:var(--acc)">vaizdas į langą</text>
+        <!-- dušas -->
+        <rect x="540" y="240" width="45" height="105" fill="none" stroke="var(--mute)"/><text x="562" y="300" font-size="13" text-anchor="middle" style="fill:var(--mute)">BŠ</text>
+        <line x1="335" y1="335" x2="440" y2="335" stroke="var(--ink)" stroke-width="3"/><text x="388" y="326" font-size="13" text-anchor="middle" style="fill:var(--mute)">trapas</text>
+        <circle cx="390" cy="270" r="10" fill="none" stroke="var(--ink)"/>
+        <!-- priepirtis baldai -->
+        <rect x="17" y="130" width="40" height="195" rx="6" fill="none" stroke="var(--mute)"/>
+        <rect x="70" y="145" width="72" height="170" rx="4" fill="none" stroke="var(--ink)"/>
+        <rect x="158" y="154" width="42" height="42" rx="6" fill="none" stroke="var(--mute)"/><rect x="158" y="209" width="42" height="42" rx="6" fill="none" stroke="var(--mute)"/><rect x="158" y="262" width="42" height="40" rx="6" fill="none" stroke="var(--mute)"/>
+        <!-- patalpų pavadinimai -->
+        <text x="18" y="122" font-size="22" font-weight="600">1 Priepirtis</text><text x="182" y="122" font-size="18" style="fill:var(--mute)">9,6 m²</text>
+        <text x="335" y="80" font-size="22" font-weight="600">2 Garinė</text><text x="335" y="103" font-size="18" style="fill:var(--mute)">5,7 m²</text>
+        <text x="380" y="300" font-size="22" font-weight="600">3 Dušas</text><text x="478" y="300" font-size="18" style="fill:var(--mute)">3,0 m²</text>
+        <!-- matmenys -->
+        <g stroke="var(--ink)" stroke-width="1" font-size="18">
+          <line x1="0" y1="-180" x2="600" y2="-180" marker-start="url(#tk)" marker-end="url(#tk)"/><line x1="0" y1="-190" x2="0" y2="-125"/><line x1="600" y1="-190" x2="600" y2="-125"/>
+          <line x1="0" y1="420" x2="310" y2="420" marker-start="url(#tk)" marker-end="url(#tk)"/><line x1="310" y1="420" x2="600" y2="420" marker-end="url(#tk)"/>
+          <line x1="0" y1="370" x2="0" y2="430"/><line x1="310" y1="365" x2="310" y2="430"/><line x1="600" y1="370" x2="600" y2="430"/>
+          <line x1="-80" y1="-120" x2="-80" y2="360" marker-start="url(#tk)" marker-end="url(#tk)"/><line x1="-80" y1="0" x2="-15" y2="0"/><line x1="-90" y1="-120" x2="-15" y2="-120"/><line x1="-90" y1="360" x2="-15" y2="360"/>
+          <line x1="680" y1="0" x2="680" y2="225" marker-start="url(#tk)" marker-end="url(#tk)"/><line x1="680" y1="225" x2="680" y2="360" marker-end="url(#tk)"/>
+          <line x1="610" y1="0" x2="690" y2="0"/><line x1="600" y1="225" x2="690" y2="225"/><line x1="610" y1="360" x2="690" y2="360"/>
+        </g>
+        <g font-size="19" text-anchor="middle">
+          <text x="300" y="-190">6000</text><text x="155" y="410">3100</text><text x="455" y="410">2900</text>
+          <text x="-92" y="-55" transform="rotate(-90 -92 -55)">1200</text><text x="-92" y="180" transform="rotate(-90 -92 180)">3600</text>
+          <text x="700" y="112" transform="rotate(90 700 112)">2250</text><text x="700" y="292" transform="rotate(90 700 292)">1350</text>
+        </g>
+        <text x="300" y="-205" font-size="16" text-anchor="middle" style="fill:var(--mute)">↑ kiemo ir namo pusė</text>
+        <text x="300" y="462" font-size="16" text-anchor="middle" style="fill:var(--mute)">↓ kaimyno tvora, 1,0 m</text>
+        </g>
+      </svg></div>
+    <div class="rooms">
+      <div class="rm"><div><h3>Priepirtis</h3><span>pilkšvai smėlinės pastelinės dailylentės, minkštas suolas prie lango, ąžuolinis stalas, 3 kėdės, kabyklos su lentyna, šildomos grindys</span></div><b>9,6 m²</b></div>
+      <div class="rm"><div><h3>Garinė</h3><span>L formos dviejų pakopų gultai, langas 1,75 × 1,55 m į kiemą, lubos 2,2 m</span></div><b>5,7 m²</b></div>
+      <div class="rm"><div><h3>Dušas</h3><span>linijinis trapas, termostatinis dušas, 80 l boileris</span></div><b>3,0 m²</b></div>
+      <div class="rm"><div><h3>Dengta niša</h3><span>apsipylimo kibiras ant grotelių, suoliukas atvėsti</span></div><b>≈3 m²</b></div>
+      <p class="fine">Matmenys plane milimetrais, išorinis kontūras. ŠK – šildytuvas, BŠ – vandens šildytuvas.</p>
+    </div>
+  </div>
+  <div class="split">
+    <div class="panel"><svg viewBox="-80 -80 380 345" role="img" aria-label="Situacijos schema">
+        <rect x="-70" y="-65" width="337" height="302" fill="#8fae6a" opacity=".28"/>
+        <path d="M-70 -65H267V237H-70" fill="none" stroke="var(--mute)" stroke-width="2.5"/>
+        <rect x="0" y="0" width="100" height="154" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="2" y="154" width="95" height="83" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/>
+        <rect x="100" y="13" width="45" height="75" fill="none" stroke="var(--mute)" stroke-dasharray="4 3"/>
+        <text x="50" y="80" font-size="13" text-anchor="middle">Namas</text>
+        <text x="122" y="54" font-size="10" text-anchor="middle" style="fill:var(--mute)">terasa</text>
+        <circle cx="187" cy="193" r="16" fill="none" stroke="var(--acc)" stroke-dasharray="3 3"/>
+        <rect x="155" y="191" width="60" height="36" fill="#3a3e42"/>
+        <rect x="155" y="179" width="60" height="12" fill="#3a3e42" opacity=".35"/>
+        <text x="185" y="214" font-size="11" text-anchor="middle" style="fill:#fff">Pirtis</text>
+        <g stroke="var(--acc)" stroke-width="1.2" font-size="10.5">
+          <line x1="185" y1="227" x2="185" y2="237"/><text x="190" y="236" style="fill:var(--acc)" stroke="none">1,0 m</text>
+          <line x1="97" y1="205" x2="155" y2="205"/><text x="126" y="200" style="fill:var(--acc)" stroke="none" text-anchor="middle">5,8 m</text>
+          <line x1="215" y1="205" x2="267" y2="205"/><text x="241" y="200" style="fill:var(--acc)" stroke="none" text-anchor="middle">≈5 m</text>
+        </g>
+        <text x="185" y="172" font-size="10" text-anchor="middle" style="fill:var(--mute)">įėjimas ↑</text>
+        <text x="100" y="252" font-size="11" text-anchor="middle" style="fill:var(--mute)">tvora su kaimynu (prie šiltnamio)</text>
+        <text x="-60" y="-70" font-size="11" style="fill:var(--mute)">Mastelis apytikslis, pagal drono nuotrauką</text>
+      </svg></div>
+    <div>
+      <h3>Vieta sklype</h3>
+      <ul class="notes" style="margin-top:14px">
+        <li>Pirtis stovi buvusių supynių vietoje, 1,0 m nuo kaimyno tvoros (bus gautas kaimyno sutikimas).</li>
+        <li>Įėjimas į kiemą, žemesnė stogo pusė į tvorą, todėl lietaus vanduo lieka savame sklype.</li>
+        <li>Garinės langas žiūri į kiemą ir namą.</li>
+        <li>Schema apytikslė, pagal drono nuotraukas. Prieš statybas atstumus reikia išmatuoti vietoje.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="samata"><div class="wrap">
+  <p class="eyebrow">Sąmata</p>
+  <h2>Medžiagos – apie 16 871 €</h2>
+  <p class="lead">Vidutinės klasės medžiagos, kainos su PVM iš Lietuvos el. parduotuvių (2026-12-05). Kiekiai pagal planą su ≈10 % atliekų. Darbai, projektas, transportas ir žemės darbai neįskaičiuoti.</p>
+  <div class="budget">
+    <div class="total">
+      <p class="eyebrow" style="margin:0">Iš viso su rezervu</p>
+      <div class="big">16 871 €</div>
+      <span class="mute">≈ 781 € už m² užstatymo ploto</span>
+      <dl><dt>Medžiagos</dt><dd>15 767 €</dd><dt>Nenumatytos išlaidos 7 %</dt><dd>1 104 €</dd></dl>
+    </div>
+    <div><h3 style="margin-bottom:16px">Pagal darbų grupes</h3><div class="bars"><div class="bar" title="Karkasas ir šiltinimas: 2 832 € (18 %)"><span class="bl">Karkasas ir šiltinimas</span><span class="bt"><i style="width:100.0%"></i></span><span class="bv">2 832 €</span></div><div class="bar" title="Priepirtis ir dušas: 2 790 € (18 %)"><span class="bl">Priepirtis ir dušas</span><span class="bt"><i style="width:98.5%"></i></span><span class="bv">2 790 €</span></div><div class="bar" title="Garinė: 2 475 € (16 %)"><span class="bl">Garinė</span><span class="bt"><i style="width:87.4%"></i></span><span class="bv">2 475 €</span></div><div class="bar" title="Fasadas ir stogas: 2 459 € (16 %)"><span class="bl">Fasadas ir stogas</span><span class="bt"><i style="width:86.8%"></i></span><span class="bv">2 459 €</span></div><div class="bar" title="Langai ir durys: 2 009 € (13 %)"><span class="bl">Langai ir durys</span><span class="bt"><i style="width:70.9%"></i></span><span class="bv">2 009 €</span></div><div class="bar" title="Pamatai: 1 367 € (9 %)"><span class="bl">Pamatai</span><span class="bt"><i style="width:48.3%"></i></span><span class="bv">1 367 €</span></div><div class="bar" title="Inžinerija: 886 € (6 %)"><span class="bl">Inžinerija</span><span class="bt"><i style="width:31.3%"></i></span><span class="bv">886 €</span></div><div class="bar" title="Apsipilimo vieta ir įėjimo niša: 599 € (4 %)"><span class="bl">Apsipilimo vieta ir įėjimo niša</span><span class="bt"><i style="width:21.2%"></i></span><span class="bv">599 €</span></div><div class="bar" title="Smulkmenos: 350 € (2 %)"><span class="bl">Smulkmenos</span><span class="bt"><i style="width:12.4%"></i></span><span class="bv">350 €</span></div></div></div>
+  </div>
+  <div class="dets"><details><summary><span>Pamatai</span><b>1 367 €</b></summary><div class="tw"><table><thead><tr><th>Medžiaga</th><th class="n">Kiekis</th><th class="n">Kaina</th><th class="n">Suma</th><th>Šaltinis</th></tr></thead><tbody><tr><td>Smėlio-žvyro pagrindas 0,3 m su pristatymu</td><td class="n">10 m³</td><td class="n">18,00 €</td><td class="n">180 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Geotekstilė</td><td class="n">30 m²</td><td class="n">0,60 €</td><td class="n">18 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>EPS100 putplastis 200 mm (plokštė + kraštai)<small>~5,5 m³ + 10 %</small></td><td class="n">6 m³</td><td class="n">62,00 €</td><td class="n">372 €</td><td><a href="https://www.kaina24.lt/s/eps100/" target="_blank" rel="noopener">kaina ↗</a></td></tr><tr><td>Hidroizoliacinė plėvelė 0,2 mm</td><td class="n">30 m²</td><td class="n">0,50 €</td><td class="n">15 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Armatūros tinklai 2 sl. + strypai<small>~48 m² tinklo</small></td><td class="n">1 kompl.</td><td class="n">280,00 €</td><td class="n">280 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Betonas C25/30<small>2,6 m³ + 10 %</small></td><td class="n">3 m³</td><td class="n">117,37 €</td><td class="n">352 €</td><td><a href="https://betonasplius.lt/betono-kaina/" target="_blank" rel="noopener">kaina ↗</a></td></tr><tr><td>Betono pristatymas / siurblys<small>priklauso nuo atstumo</small></td><td class="n">1 kart.</td><td class="n">150,00 €</td><td class="n">150 €</td><td><span class="mute">įvertis</span></td></tr></tbody></table></div></details><details><summary><span>Karkasas ir šiltinimas</span><b>2 832 €</b></summary><div class="tw"><table><thead><tr><th>Medžiaga</th><th class="n">Kiekis</th><th class="n">Kaina</th><th class="n">Suma</th><th>Šaltinis</th></tr></thead><tbody><tr><td>C24 kalibruota mediena 45×145 (sienos)<small>25,61 €/5,4 m</small></td><td class="n">260 m</td><td class="n">4,74 €</td><td class="n">1 232 €</td><td><a href="https://www.medziobites.lt/konstrukcine-statybine-mediena/kalibruota-mediena-706" target="_blank" rel="noopener">kaina ↗</a></td></tr><tr><td>C24 kalibruota mediena 45×195 (gegnės)<small>perskaičiuota pagal tą pačią m³ kainą</small></td><td class="n">75 m</td><td class="n">6,40 €</td><td class="n">480 €</td><td><a href="https://www.medziobites.lt/konstrukcine-statybine-mediena/kalibruota-mediena-706" target="_blank" rel="noopener">kaina ↗</a></td></tr><tr><td>Tašeliai 25×50 (fasado vėdinimas)</td><td class="n">200 m</td><td class="n">0,55 €</td><td class="n">110 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Grebėstai 32×100 (po skarda)</td><td class="n">95 m</td><td class="n">1,30 €</td><td class="n">124 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Akmens vata 150 mm (sienos)<small>Paroc 150 mm ~22 €/pak.</small></td><td class="n">51 m²</td><td class="n">7,00 €</td><td class="n">357 €</td><td><a href="https://www.kaina24.lt/s/akmens-vata-paroc/" target="_blank" rel="noopener">kaina ↗</a></td></tr><tr><td>Akmens vata 100 mm (vidinės sienos, garso)</td><td class="n">15 m²</td><td class="n">4,50 €</td><td class="n">68 €</td><td><a href="https://www.kaina24.lt/s/akmens-vata-paroc/" target="_blank" rel="noopener">kaina ↗</a></td></tr><tr><td>Akmens vata 200 mm (lubos/stogas)<small>Paroc 200 mm ~25 €/pak.</small></td><td class="n">24 m²</td><td class="n">12,10 €</td><td class="n">290 €</td><td><a href="https://www.kaina24.lt/s/akmens-vata-paroc/" target="_blank" rel="noopener">kaina ↗</a></td></tr><tr><td>Vėjo izoliacinė plėvelė (sienos + stogas)</td><td class="n">100 m²</td><td class="n">0,90 €</td><td class="n">90 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Garo izoliacinė plėvelė (priepirtis, dušas)</td><td class="n">45 m²</td><td class="n">0,40 €</td><td class="n">18 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Aliuminio folija + folijos juosta (garinė)</td><td class="n">33 m²</td><td class="n">1,90 €</td><td class="n">63 €</td><td><span class="mute">įvertis</span></td></tr></tbody></table></div></details><details><summary><span>Fasadas ir stogas</span><b>2 459 €</b></summary><div class="tw"><table><thead><tr><th>Medžiaga</th><th class="n">Kiekis</th><th class="n">Kaina</th><th class="n">Suma</th><th>Šaltinis</th></tr></thead><tbody><tr><td>Termo pušies dailylentės 20×120 (fasadas + pakalimas)<small>rinkoje 15–25 €/m²</small></td><td class="n">60 m²</td><td class="n">22,00 €</td><td class="n">1 320 €</td><td><a href="https://m.skelbiu.lt/skelbimai/termo-dailylentes-ab-klases-vos-nuo-18-m2-77832599.html" target="_blank" rel="noopener">kaina ↗</a></td></tr><tr><td>Fasado aliejus grafitinis RAL 7024<small>2 sluoksniai, jei lentos nedažytos</small></td><td class="n">8 l</td><td class="n">30,00 €</td><td class="n">240 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Klikinė skarda RAL 7024 matinė<small>trapecinė 6 €/m², klikinė ~2×</small></td><td class="n">35 m²</td><td class="n">14,00 €</td><td class="n">490 €</td><td><a href="https://www.ekspertai.lt/plienines_stogu_dangos/patarimai/plienines_stogo_skardos_kaina" target="_blank" rel="noopener">kaina ↗</a></td></tr><tr><td>Antikondensacinė membrana po skarda</td><td class="n">35 m²</td><td class="n">1,20 €</td><td class="n">42 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Lankstiniai (vėjalentės, karnizas, nuolaja)</td><td class="n">25 m</td><td class="n">9,00 €</td><td class="n">225 €</td><td><a href="https://stogasvirsgalvos.lt/stogo-dengimo-kainos-2026-skaiciuokle-ir-kainu-gidas" target="_blank" rel="noopener">kaina ↗</a></td></tr><tr><td>Latakas 7,2 m + lietvamzdis 3 m + detalės<small>~10 €/m</small></td><td class="n">1 kompl.</td><td class="n">142,00 €</td><td class="n">142 €</td><td><a href="https://stogasvirsgalvos.lt/stogo-dengimo-kainos-2026-skaiciuokle-ir-kainu-gidas" target="_blank" rel="noopener">kaina ↗</a></td></tr></tbody></table></div></details><details><summary><span>Langai ir durys</span><b>2 009 €</b></summary><div class="tw"><table><thead><tr><th>Medžiaga</th><th class="n">Kiekis</th><th class="n">Kaina</th><th class="n">Suma</th><th>Šaltinis</th></tr></thead><tbody><tr><td>Lauko durys 900×2100, apšiltintos</td><td class="n">1 vnt.</td><td class="n">450,00 €</td><td class="n">450 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Priepirčio langas PVC 1600×1300, 3 stiklai<small>rinkoje 120–250 €/m²</small></td><td class="n">2,08 m²</td><td class="n">180,00 €</td><td class="n">374 €</td><td><a href="https://www.langaiplastikiniai.lt/kiek-kainuoja-plastikiniai-langai-su-montavimu" target="_blank" rel="noopener">kaina ↗</a></td></tr><tr><td>Garinės langas 1750×1550, grūdintas stiklo paketas<small>≈2,7 m², fiksuotas</small></td><td class="n">1 vnt.</td><td class="n">600,00 €</td><td class="n">600 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Garinės stiklinės durys 700×1900 (Andres ECO)</td><td class="n">1 vnt.</td><td class="n">164,49 €</td><td class="n">164 €</td><td><a href="https://aio.lv/en/product--andres-eco7x19pine--12507759.md" target="_blank" rel="noopener">kaina ↗</a></td></tr><tr><td>Dušo stiklinės durys 700×2000</td><td class="n">1 vnt.</td><td class="n">200,00 €</td><td class="n">200 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Dušo langas PVC 800×400</td><td class="n">1 vnt.</td><td class="n">120,00 €</td><td class="n">120 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Palangės, apvadai</td><td class="n">1 kompl.</td><td class="n">100,00 €</td><td class="n">100 €</td><td><span class="mute">įvertis</span></td></tr></tbody></table></div></details><details><summary><span>Garinė</span><b>2 475 €</b></summary><div class="tw"><table><thead><tr><th>Medžiaga</th><th class="n">Kiekis</th><th class="n">Kaina</th><th class="n">Suma</th><th>Šaltinis</th></tr></thead><tbody><tr><td>Elektrinė krosnelė Harvia Cilindro PC90 9 kW (su valdymu)<small>be SMART NET nuolaidos</small></td><td class="n">1 vnt.</td><td class="n">404,00 €</td><td class="n">404 €</td><td><a href="https://www.kaina24.lt/s/harvia-elektrine-krosnele/" target="_blank" rel="noopener">kaina ↗</a></td></tr><tr><td>Krosnelės akmenys</td><td class="n">5 dėž. 20 kg</td><td class="n">25,00 €</td><td class="n">125 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Apsauginis krosnelės aptvaras</td><td class="n">1 vnt.</td><td class="n">120,00 €</td><td class="n">120 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Drebulės dailylentės 15×90 A klasė<small>30 m² + 10 %</small></td><td class="n">33 m²</td><td class="n">32,00 €</td><td class="n">1 056 €</td><td><a href="https://www.kaina24.lt/s/drebule-dailylente/" target="_blank" rel="noopener">kaina ↗</a></td></tr><tr><td>Abachi gultų lentos 25×94<small>23,45 €/3,05 m</small></td><td class="n">65 m</td><td class="n">7,69 €</td><td class="n">500 €</td><td><a href="https://www.kaina24.lt/s/abachi/" target="_blank" rel="noopener">kaina ↗</a></td></tr><tr><td>Gultų karkasas (drebulė 45×95)</td><td class="n">30 m</td><td class="n">4,00 €</td><td class="n">120 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Šviestuvas / LED juosta garinei</td><td class="n">1 kompl.</td><td class="n">60,00 €</td><td class="n">60 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Ventiliacijos grotelės, termometras, kibirėlis</td><td class="n">1 kompl.</td><td class="n">90,00 €</td><td class="n">90 €</td><td><span class="mute">įvertis</span></td></tr></tbody></table></div></details><details><summary><span>Priepirtis ir dušas</span><b>2 790 €</b></summary><div class="tw"><table><thead><tr><th>Medžiaga</th><th class="n">Kiekis</th><th class="n">Kaina</th><th class="n">Suma</th><th>Šaltinis</th></tr></thead><tbody><tr><td>Eglės dailylentės 14×95 (sienos, lubos)</td><td class="n">38,5 m²</td><td class="n">12,00 €</td><td class="n">462 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Dengiamoji lazūra dailylentėms, šilta pilkšvai smėlinė (priepirtis)<small>2 sluoksniai, ≈38 m²</small></td><td class="n">6 l</td><td class="n">22,00 €</td><td class="n">132 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Plytelės (grindys priepirtis + dušas)<small>vidutinė klasė</small></td><td class="n">14 m²</td><td class="n">22,00 €</td><td class="n">308 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Plytelės (dušo sienos)</td><td class="n">16,5 m²</td><td class="n">22,00 €</td><td class="n">363 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Plytelių klijai ir glaistas</td><td class="n">30 m²</td><td class="n">4,00 €</td><td class="n">120 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Hidroizoliacija (mastika + juosta)</td><td class="n">1 kompl.</td><td class="n">80,00 €</td><td class="n">80 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Elektrinis grindų šildymas 10 m² + termostatas</td><td class="n">1 kompl.</td><td class="n">250,00 €</td><td class="n">250 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Linijinis trapas Mexen 70 cm</td><td class="n">1 vnt.</td><td class="n">70,09 €</td><td class="n">70 €</td><td><a href="https://www.kaina24.lt/s/linijinis-trapas/" target="_blank" rel="noopener">kaina ↗</a></td></tr><tr><td>Termostatinis dušo komplektas Invena Svart</td><td class="n">1 vnt.</td><td class="n">122,27 €</td><td class="n">122 €</td><td><a href="https://www.kaina24.lt/s/termostatinis-dusas/" target="_blank" rel="noopener">kaina ↗</a></td></tr><tr><td>Vandens šildytuvas 80 l Ariston Lydos R 80</td><td class="n">1 vnt.</td><td class="n">133,00 €</td><td class="n">133 €</td><td><a href="https://www.kaina24.lt/s/vandens-sildytuvas-80/" target="_blank" rel="noopener">kaina ↗</a></td></tr><tr><td>Ištraukiamasis ventiliatorius</td><td class="n">1 vnt.</td><td class="n">50,00 €</td><td class="n">50 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Baldai: minkštas suolas, stalas, 3 kėdės<small>vidutinė klasė, suolas – pagal užsakymą</small></td><td class="n">1 kompl.</td><td class="n">700,00 €</td><td class="n">700 €</td><td><span class="mute">įvertis</span></td></tr></tbody></table></div></details><details><summary><span>Apsipilimo vieta ir įėjimo niša</span><b>599 €</b></summary><div class="tw"><table><thead><tr><th>Medžiaga</th><th class="n">Kiekis</th><th class="n">Kaina</th><th class="n">Suma</th><th>Šaltinis</th></tr></thead><tbody><tr><td>Medinis apsipilimo kibiras 20 l su laikikliu</td><td class="n">1 vnt.</td><td class="n">200,00 €</td><td class="n">200 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Lauko čiaupas, neužšąlantis</td><td class="n">1 vnt.</td><td class="n">60,00 €</td><td class="n">60 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Grotelės 1,2×1,2 m + drenažas</td><td class="n">1 kompl.</td><td class="n">160,00 €</td><td class="n">160 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Termo medienos terasinės lentos (niša)</td><td class="n">3,3 m²</td><td class="n">30,00 €</td><td class="n">99 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Suoliukas 2,0 m</td><td class="n">1 vnt.</td><td class="n">80,00 €</td><td class="n">80 €</td><td><span class="mute">įvertis</span></td></tr></tbody></table></div></details><details><summary><span>Inžinerija</span><b>886 €</b></summary><div class="tw"><table><thead><tr><th>Medžiaga</th><th class="n">Kiekis</th><th class="n">Kaina</th><th class="n">Suma</th><th>Šaltinis</th></tr></thead><tbody><tr><td>Kabelis 5×6 mm² (nuo namo)</td><td class="n">25 m</td><td class="n">4,50 €</td><td class="n">112 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Skydelis + RCD + automatai</td><td class="n">1 kompl.</td><td class="n">150,00 €</td><td class="n">150 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Vidaus elektra: kabeliai, lizdai, šviestuvai</td><td class="n">1 kompl.</td><td class="n">250,00 €</td><td class="n">250 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Silikoninis kabelis krosnelei 5×2,5</td><td class="n">10 m</td><td class="n">5,00 €</td><td class="n">50 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Vandentiekio vamzdis PE32 + jungtys</td><td class="n">25 m</td><td class="n">3,20 €</td><td class="n">80 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Nuotekų vamzdžiai PVC 110 + jungtys<small>įskaitant vidaus</small></td><td class="n">25 m</td><td class="n">7,60 €</td><td class="n">190 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Smėlis tranšėjai</td><td class="n">3 m³</td><td class="n">18,00 €</td><td class="n">54 €</td><td><span class="mute">įvertis</span></td></tr></tbody></table></div></details><details><summary><span>Smulkmenos</span><b>350 €</b></summary><div class="tw"><table><thead><tr><th>Medžiaga</th><th class="n">Kiekis</th><th class="n">Kaina</th><th class="n">Suma</th><th>Šaltinis</th></tr></thead><tbody><tr><td>Tvirtinimo detalės (varžtai, kampai, vinys)</td><td class="n">1 kompl.</td><td class="n">250,00 €</td><td class="n">250 €</td><td><span class="mute">įvertis</span></td></tr><tr><td>Silikonai, putos, juostos</td><td class="n">1 kompl.</td><td class="n">100,00 €</td><td class="n">100 €</td><td><span class="mute">įvertis</span></td></tr></tbody></table></div></details></div>
+  <p class="fine">„įvertis“ – vidutinė rinkos kaina, kurios nepavyko patvirtinti konkrečia nuoroda (lauko durys, plytelės, klikinė skarda, elektros smulkmenos). Šias eilutes verta patikslinti pas tiekėją.</p>
+</div></section>
+
+<section class="sec" id="konstrukcijos"><div class="wrap">
+  <p class="eyebrow">Konstrukcijos</p>
+  <h2>Iš ko pastatyta</h2>
+  <div class="cards"><article class="card"><h3>Pamatai</h3><p>Apšiltinta monolitinė plokštė: 200 mm EPS po plokšte, 120 mm armuotas betonas, nuolydis į trapus.</p><span class="tag">21,6 m² · ≈2,6 m³ betono</span></article><article class="card"><h3>Sienos</h3><p>Medinis karkasas 45×145, 150 mm akmens vata, vėjo izoliacija, 25 mm vėdinamas tarpas.</p><span class="tag">≈52 m²</span></article><article class="card"><h3>Fasadas</h3><p>Vertikalios termopušies dailylentės 20×120, grafito spalva RAL 7024; nišoje natūralus termomedis.</p><span class="tag">≈46 m²</span></article><article class="card"><h3>Stogas</h3><p>Vienšlaitis ≈9°, gegnės 45×195, 200 mm vata, klikinė skarda RAL 7024, latakas į žemąją pusę.</p><span class="tag">≈32 m² su 1,2 m iškyša</span></article><article class="card"><h3>Garinė</h3><p>Folijuota garo izoliacija, 25 mm tarpas, drebulės dailylentės 15×90; lubos 2,2 m.</p><span class="tag">≈30 m² apdailos</span></article><article class="card"><h3>Gultai</h3><p>L formos, dvi pakopos: viršutiniai 60 cm gylio 90 cm aukštyje, apatiniai 45 cm; abachi.</p><span class="tag">≈7,5 m</span></article><article class="card"><h3>Šildytuvas</h3><p>Elektrinis 9 kW su akmenimis (Harvia Cilindro PC90 ar analogas), apsauginis aptvaras.</p><span class="tag">1 kompl.</span></article><article class="card"><h3>Priepirtis</h3><p>Eglės dailylentės, dengtos šilta pilkšvai smėline pasteline lazūra; plytelės su el. grindų šildymu, minkštas įmontuotas suolas prie lango, ąžuolinis stalas juodu rėmu, 3 kėdės, linijinis šviestuvas.</p><span class="tag">9,6 m²</span></article><article class="card"><h3>Dušas</h3><p>Plytelės ant hidroizoliacijos, linijinis trapas, termostatinis maišytuvas, 80 l boileris, ventiliatorius.</p><span class="tag">3,0 m²</span></article><article class="card"><h3>Langai ir durys</h3><p>Lauko durys 900×2100; langai 1600×1300, 1750×1550 (garinė, grūdintas), 800×400; stiklinės garinės durys 700×1900; dušo 700×2000.</p><span class="tag">6 vnt.</span></article><article class="card"><h3>Apsipylimas</h3><p>20 l medinis kibiras su laikikliu ir virve, lauko čiaupas, grotelės 1,2×1,2 m su drenažu.</p><span class="tag">1 kompl.</span></article><article class="card"><h3>Inžinerija</h3><p>Kabelis 5×6 mm² iš namo skydo (3 fazės), skydelis su RCD; vandentiekis ir nuotekos iš namo; garinės vėdinimas.</p><span class="tag">≈20 m tranšėjos</span></article></div>
+</div></section>
+
+<section class="sec" id="statybininkui"><div class="wrap">
+  <p class="eyebrow">Statybininkui</p>
+  <h2>Ką patikrinti prieš pradedant</h2>
+  <div class="builder">
+    <article class="card"><h3>Vieta ir leidimai</h3><ul>
+      <li>Pirtis iki 50 m² – nesudėtingas statinys, bet atstumą iki ribos, kaimyno sutikimą ir gaisrinius atstumus patikrinti pagal galiojančius STR ir Kauno planavimo dokumentus.</li>
+      <li>Atstumai paimti iš drono nuotraukos (±0,5 m) – išmatuoti vietoje.</li>
+    </ul></article>
+    <article class="card"><h3>Elektra</h3><ul>
+      <li>Šildytuvui reikia 3 fazių ir atskiros grandinės; kartu su boileriu ≈12 kW – patikrinti namo leistiną galią.</li>
+      <li>Kabelis 5×6 mm² nuo namo skydo, pirtyje skydelis su RCD.</li>
+    </ul></article>
+    <article class="card"><h3>Vanduo ir nuotekos</h3><ul>
+      <li>Atvedami iš namo požeminėmis tranšėjomis ≈15–20 m, užšalimo gylis ≈1,2 m.</li>
+      <li>Trapai duše ir po apsipylimo kibiru; grindų nuolydis į trapus.</li>
+    </ul></article>
+    <article class="card"><h3>Garinė</h3><ul>
+      <li>Šildytuvo atstumai iki apdailos, lango stiklo ir vėdinimo angos – pagal gamintojo instrukciją.</li>
+      <li>Garinės langas 1750×1550 (nuo 0,5 m aukščio) ir durys – grūdintas stiklas; folijos siūlės užklijuotos folijos juosta.</li>
+    </ul></article>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">Pirtis, Romainiai, Kaunas · Eskizinis projektas v3 · 2026-12-05. Vizualizacijos ir kainos orientacinės.</div></footer>
+
+<dialog class="lb" id="lb"><figure><img alt=""><figcaption></figcaption></figure><button class="x" type="button" aria-label="Uždaryti">✕</button><button class="pv" type="button" aria-label="Ankstesnė">‹</button><button class="nx" type="button" aria-label="Kita">›</button></dialog>
+
+<script>
+// nav + lightbox
+{const n=document.getElementById('nav');const f=()=>n.classList.toggle('solid',scrollY>40);addEventListener('scroll',f,{passive:true});f();
+const G=[["img/5-kiemas-is-namo-puses.jpg", "Kiemas iš namo pusės (jūsų nuotrauka)"], ["img/4-iejimas-vakare.jpg", "Įėjimas vakare"], ["img/3-iejimas-diena.jpg", "Įėjimas ir apsipylimo vieta"], ["img/1-drono-vaizdas-is-kiemo.jpg", "Iš drono, kiemo pusė"], ["img/2-drono-vaizdas-is-sklypo-galo.jpg", "Iš drono, nuo sklypo galo"], ["img/int-1-garine.jpg", "Garinė"], ["img/int-2-garines-gultai.jpg", "Garinės gultai"], ["img/int-3-vaizdas-nuo-gultu.jpg", "Vaizdas nuo gultų"], ["img/int-4-priepirtis.jpg", "Priepirtis"]],d=document.getElementById('lb'),im=d.querySelector('img'),fc=d.querySelector('figcaption');let k=0;
+const show=i=>{k=(i+G.length)%G.length;im.src=G[k][0];im.alt=G[k][1];fc.textContent=G[k][1]};
+document.querySelectorAll('.shot').forEach(b=>b.onclick=()=>{show(+b.dataset.i);d.showModal()});
+d.querySelector('.x').onclick=()=>d.close();d.querySelector('.pv').onclick=()=>show(k-1);d.querySelector('.nx').onclick=()=>show(k+1);
+d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1)});
+d.addEventListener('click',e=>{if(e.target===d||e.target.tagName==='FIGURE')d.close()});}
+</script>
+<script src="js/three.min.js"></script>
+<script>window.THREE||document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"><\/script>')</script>
+<script>
+{
+// ---- 360 tour. Plan coordinates: x along 6,0 m (west→east), s across 3,6 m (yard/north = 0), h height. Metres.
+const P={
+ entry:{name:'Priepirtis',sub:'prie įėjimo',p:[1.45,0.75,1.6],lon:-130,room:'L',go:[['lounge',[2.2,2.2,0]],['steam',[2.95,1.25,0],'Į garinę'],['shower',[2.95,2.85,0],'Į dušą']]},
+ lounge:{name:'Priepirtis',sub:'centre',p:[2.2,2.2,1.6],lon:180,room:'L',go:[['entry',[1.45,0.75,0],'Prie įėjimo'],['steam',[2.95,1.25,0],'Į garinę'],['shower',[2.95,2.85,0],'Į dušą']]},
+ steam:{name:'Garinė',sub:'prie durų',p:[3.95,1.15,1.6],lon:170,room:'S',go:[['bench',[4.6,0.85,0],'Ant gultų'],['lounge',[3.3,1.25,0],'Į priepirtį']]},
+ bench:{name:'Garinė',sub:'vaizdas nuo viršutinių gultų',p:[4.7,1.95,1.62],lon:95,lat:-6,room:'S',go:[['steam',[3.75,1.0,0],'Atgal prie durų']]},
+ shower:{name:'Dušas',sub:'',p:[4.4,2.85,1.6],lon:180,room:'D',go:[['lounge',[3.3,2.85,0],'Į priepirtį']]}
+};
+// dimensions: [room, a, b, label] or [room, point, label, 'note']
+const D=[
+ ['L',[0.2,3.38,0.03],[3.0,3.38,0.03],'2,86 m'],['L',[2.98,0.2,0.03],[2.98,3.4,0.03],'3,26 m'],['L',[0.22,3.38,0],[0.22,3.38,2.5],'2,50 m'],
+ ['L',[0.2,0.9,2.18],[0.2,2.5,2.18],'1,60 m'],['L',[0.2,2.58,0.8],[0.2,2.58,2.1],'1,30 m'],['L',[0.2,1.7,0],[0.2,1.7,0.8],'0,80 m'],
+ ['L',[1.0,0.2,2.18],[1.9,0.2,2.18],'0,90 m'],['L',[0.92,0.2,0],[0.92,0.2,2.1],'2,10 m'],
+ ['L',[0.92,2.3,0.76],'Stalas 1,7 × 0,6 m','n'],['L',[3.0,0.66,1.62],'Šildytuvo valdymas','n'],
+ ['S',[3.2,2.2,0.03],[5.8,2.2,0.03],'2,66 m'],['S',[5.8,0.2,0.03],[5.8,2.2,0.03],'2,06 m'],['S',[3.2,2.2,0],[3.2,2.2,2.2],'2,20 m'],
+ ['S',[3.85,0.2,2.12],[5.6,0.2,2.12],'1,75 m'],['S',[5.66,0.2,0.5],[5.66,0.2,2.05],'1,55 m'],['S',[5.45,0.2,0],[5.45,0.2,0.5],'0,50 m'],
+ ['S',[4.1,1.64,0],[4.1,1.64,0.92],'0,92 m'],['S',[4.6,1.17,0],[4.6,1.17,0.47],'0,47 m'],['S',[5.05,1.65,0.95],[5.05,2.23,0.95],'0,58 m'],
+ ['S',[3.52,0.33,1.25],'Šildytuvas 9 kW','n'],['S',[3.14,1.25,1.95],'Stiklinės durys 0,7 × 1,9 m','n'],
+ ['D',[3.2,3.4,0.03],[5.8,3.4,0.03],'2,66 m'],['D',[5.78,2.28,0.03],[5.78,3.4,0.03],'1,15 m'],['D',[3.2,3.4,0],[3.2,3.4,2.3],'2,30 m'],
+ ['D',[4.62,3.4,2.14],[5.38,3.4,2.14],'0,80 m'],['D',[3.42,3.22,1.85],'Boileris 80 l','n'],['D',[5.76,2.86,0.05],'Linijinis trapas','n'],['D',[5.72,2.95,1.0],'Termostatinis maišytuvas','n']
+];
+const tour=document.getElementById('tour'),hud=document.getElementById('hud'),tmsg=document.getElementById('tmsg'),fade=document.getElementById('fade');
+const st=m=>{tmsg.hidden=false;tmsg.textContent=m};
+const srcCache={};
+const loadSrc=k=>srcCache[k]||(srcCache[k]=new Promise((ok,er)=>{
+  const have=()=>(window.__PANO||{})[k];
+  if(have())return ok(have());
+  const sc=document.createElement('script');sc.src='js/pano-'+k+'.js';
+  sc.onload=()=>have()?ok(have()):ok('pano/'+k+'.jpg');sc.onerror=()=>ok('pano/'+k+'.jpg');document.head.appendChild(sc);
+}));
+let flatOn=false;
+function flat(){
+  if(flatOn)return;flatOn=true;
+  tour.querySelectorAll('canvas').forEach(c=>c.remove());hud.innerHTML='';document.getElementById('bDim').hidden=true;
+  const pan=document.createElement('div');pan.style.cssText='position:absolute;inset:0;background-repeat:repeat-x;background-size:auto 100%;cursor:grab;touch-action:pan-y';
+  tour.prepend(pan);let x=0,d=null,cur=null;
+  pan.addEventListener('pointerdown',e=>{d={x:e.clientX,b:x};pan.setPointerCapture(e.pointerId)});
+  pan.addEventListener('pointermove',e=>{if(!d)return;x=d.b+(e.clientX-d.x);pan.style.backgroundPositionX=x+'px'});
+  pan.addEventListener('pointerup',()=>d=null);pan.addEventListener('pointercancel',()=>d=null);
+  async function show(k){
+    st('Kraunama…');const src=await loadSrc(k);cur=k;const c=P[k];
+    pan.style.backgroundImage='url("'+src+'")';
+    const h=tour.clientHeight,w=h*2;x=-(w*((180-c.lon)/360+0.5)-tour.clientWidth/2);x=((x%w)+w)%w-w;pan.style.backgroundPositionX=x+'px';
+    tmsg.hidden=true;document.getElementById('room').innerHTML=c.name+(c.sub?'<small>'+c.sub+'</small>':'');
+    hud.innerHTML='';const bar=document.createElement('div');bar.style.cssText='position:absolute;right:14px;bottom:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:55%;pointer-events:auto';
+    c.go.forEach(([n,,lab])=>{const b=document.createElement('button');b.type='button';b.className='hot';b.style.position='static';b.style.transform='none';b.textContent=lab||(P[n].name+' '+P[n].sub);b.onclick=()=>show(n);bar.appendChild(b)});hud.appendChild(bar);
+    const pts=Object.entries(P).map(([n,v])=>`<g class="pt" data-k="${n}"><circle cx="${v.p[0]*100}" cy="${v.p[1]*100}" r="${n===cur?26:20}" fill="${n===cur?'#d9a066':'#fff'}" stroke="#000" stroke-width="5"/></g>`).join('');
+    document.getElementById('mini').innerHTML=`<svg viewBox="-20 -20 640 400"><rect x="0" y="0" width="600" height="360" fill="none" stroke="#fff" stroke-width="10"/><path d="M310 0V360M310 225H600" stroke="#fff" stroke-width="6"/>${pts}</svg>`;
+    document.querySelectorAll('#mini .pt').forEach(g=>g.onclick=()=>show(g.dataset.k));
+  }
+  show('entry').catch(e=>st('Panoramos nepavyko įkelti.'));
+}
+let R0=null;try{R0=window.THREE&&new THREE.WebGLRenderer({antialias:true})}catch(e){}
+if(!R0){flat();}
+else{
+const T=THREE,V=(x,s,h)=>new T.Vector3(-x,h,-s);
+const R=R0;R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;
+tour.prepend(R.domElement);
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(75,1,0.01,200);
+const geo=new T.SphereGeometry(60,64,40);geo.scale(-1,1,1);
+const mat=new T.MeshBasicMaterial({color:0xffffff});const sph=new T.Mesh(geo,mat);scene.add(sph);
+const dimG=new T.Group();scene.add(dimG);
+const LM=new T.LineBasicMaterial({color:0xffffff,depthTest:false,transparent:true,opacity:.95});
+const cache={};
+const tex=k=>cache[k]||(cache[k]=loadSrc(k).then(src=>new Promise((ok,er)=>{const im=new Image();im.onload=()=>{const t=new T.Texture(im);t.encoding=T.sRGBEncoding;t.minFilter=T.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;ok(t)};im.onerror=er;im.src=src})));
+let cur=null,lon=0,lat=0,showDim=true,labels=[];
+function seg(a,b){const g=new T.BufferGeometry().setFromPoints([a,b]);const l=new T.Line(g,LM);l.renderOrder=10;dimG.add(l);}
+function build(){
+  dimG.clear();hud.innerHTML='';labels=[];
+  const c=P[cur];
+  D.filter(d=>d[0]===c.room).forEach(d=>{
+    if(d[3]==='n'){const el=document.createElement('div');el.className='dim note';el.textContent=d[2];el.dataset.d=1;hud.appendChild(el);labels.push([el,V(...d[1])]);return}
+    const a=V(...d[1]),b=V(...d[2]);seg(a,b);
+    const dir=b.clone().sub(a).normalize();const up=Math.abs(dir.y)>.9?new T.Vector3(1,0,0):new T.Vector3(0,1,0);const n=dir.clone().cross(up).normalize().multiplyScalar(.05);
+    seg(a.clone().add(n),a.clone().sub(n));seg(b.clone().add(n),b.clone().sub(n));
+    const el=document.createElement('div');el.className='dim';el.textContent=d[3];el.dataset.d=1;hud.appendChild(el);labels.push([el,a.clone().add(b).multiplyScalar(.5)]);
+  });
+  c.go.forEach(([k,pt,lab])=>{
+    const ring=new T.Mesh(new T.RingGeometry(.13,.18,40),new T.MeshBasicMaterial({color:0xffffff,depthTest:false,transparent:true,opacity:.9,side:T.DoubleSide}));
+    ring.rotation.x=-Math.PI/2;ring.position.copy(V(pt[0],pt[1],0.02));ring.renderOrder=11;scene.add(ring);ring.userData.hot=1;
+    const b=document.createElement('button');b.type='button';b.className='hot';b.textContent=lab||(P[k].name+' '+P[k].sub);b.onclick=()=>go(k);hud.appendChild(b);labels.push([b,V(pt[0],pt[1],0.02),ring]);
+  });
+  dimG.visible=showDim;hud.querySelectorAll('[data-d]').forEach(e=>e.hidden=!showDim);
+  document.getElementById('room').innerHTML=c.name+(c.sub?'<small>'+c.sub+'</small>':'');
+  mini();
+}
+async function go(k){
+  if(k===cur)return;fade.style.opacity=1;
+  try{const t=await tex(k);await new Promise(r=>setTimeout(r,cur?250:0));
+    scene.children.filter(o=>o.userData.hot).forEach(o=>scene.remove(o));
+    cur=k;const c=P[k];cam.position.copy(V(...c.p));sph.position.copy(cam.position);mat.map=t;mat.needsUpdate=true;lon=c.lon;lat=c.lat||-4;build();tmsg.hidden=true;
+  }catch(e){flat()}
+  fade.style.opacity=0;
+  (async()=>{for(const n of Object.keys(P)){try{await tex(n)}catch(e){}}})();
+}
+function mini(){
+  const pts=Object.entries(P).map(([k,v])=>`<g class="pt" data-k="${k}"><circle cx="${v.p[0]*100}" cy="${v.p[1]*100}" r="${k===cur?26:20}" fill="${k===cur?'#d9a066':'#fff'}" stroke="#000" stroke-width="5"/></g>`).join('');
+  const c=P[cur];const a=(c?lon:0);
+  // view cone: three lon -> plan direction: x=-cos(lon), s=-sin(lon)
+  const rad=lon*Math.PI/180,dx=-Math.cos(rad),ds=-Math.sin(rad),w=.6;
+  const p0=[c.p[0]*100,c.p[1]*100],L=110;
+  const l1=[p0[0]+L*(dx*Math.cos(w)-ds*Math.sin(w)),p0[1]+L*(ds*Math.cos(w)+dx*Math.sin(w))],l2=[p0[0]+L*(dx*Math.cos(w)+ds*Math.sin(w)),p0[1]+L*(ds*Math.cos(w)-dx*Math.sin(w))];
+  document.getElementById('mini').innerHTML=`<svg viewBox="-20 -20 640 400" aria-label="Plano schema"><rect x="0" y="0" width="600" height="360" fill="none" stroke="#fff" stroke-width="10"/><path d="M310 0V360M310 225H600" stroke="#fff" stroke-width="6"/><text x="150" y="340" fill="#bbb" font-size="34" text-anchor="middle" font-family="Manrope">priepirtis</text><text x="455" y="45" fill="#bbb" font-size="34" text-anchor="middle" font-family="Manrope">garinė</text><text x="455" y="345" fill="#bbb" font-size="30" text-anchor="middle" font-family="Manrope">dušas</text><path id="cone" d="M${p0} L${l1} L${l2}Z" fill="#d9a066" opacity=".35"/>${pts}</svg>`;
+  document.querySelectorAll('#mini .pt').forEach(g=>g.onclick=()=>go(g.dataset.k));
+}
+function cone(){const c=P[cur];if(!c)return;const e=document.getElementById('cone');if(!e)return;const rad=lon*Math.PI/180,dx=-Math.cos(rad),ds=-Math.sin(rad),w=.6,L=110,p0=[c.p[0]*100,c.p[1]*100];
+  const l1=[p0[0]+L*(dx*Math.cos(w)-ds*Math.sin(w)),p0[1]+L*(ds*Math.cos(w)+dx*Math.sin(w))],l2=[p0[0]+L*(dx*Math.cos(w)+ds*Math.sin(w)),p0[1]+L*(ds*Math.cos(w)-dx*Math.sin(w))];e.setAttribute('d',`M${p0} L${l1} L${l2}Z`)}
+// controls
+let drag=null,pinch=null;const cv=R.domElement;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,lon,lat};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag||pinch)return;const k=cam.fov/tour.clientHeight;lon=drag.lon+(e.clientX-drag.x)*k;lat=Math.max(-85,Math.min(85,drag.lat+(e.clientY-drag.y)*k))});
+cv.addEventListener('pointerup',()=>drag=null);cv.addEventListener('pointercancel',()=>drag=null);
+cv.addEventListener('wheel',e=>{e.preventDefault();cam.fov=Math.max(35,Math.min(95,cam.fov+e.deltaY*.04));cam.updateProjectionMatrix()},{passive:false});
+cv.addEventListener('touchstart',e=>{if(e.touches.length===2){const[a,b]=e.touches;pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),f:cam.fov}}},{passive:true});
+cv.addEventListener('touchmove',e=>{if(pinch&&e.touches.length===2){const[a,b]=e.touches;const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);cam.fov=Math.max(35,Math.min(95,pinch.f*pinch.d/d));cam.updateProjectionMatrix()}},{passive:true});
+cv.addEventListener('touchend',e=>{if(e.touches.length<2)pinch=null});
+tour.tabIndex=0;tour.addEventListener('keydown',e=>{const m={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,-4],ArrowDown:[0,4]}[e.key];if(m&&e.target===tour){e.preventDefault();lon+=m[0];lat=Math.max(-85,Math.min(85,lat+m[1]))}});
+const bD=document.getElementById('bDim'),bM=document.getElementById('bMax');
+bD.onclick=()=>{showDim=!showDim;bD.setAttribute('aria-pressed',showDim);dimG.visible=showDim;hud.querySelectorAll('[data-d]').forEach(e=>e.hidden=!showDim)};
+bM.onclick=()=>{const on=!tour.classList.contains('max');tour.classList.toggle('max',on);bM.setAttribute('aria-pressed',on);bM.textContent=on?'Uždaryti':'Per visą ekraną';size()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&tour.classList.contains('max'))bM.click()});
+function size(){const w=tour.clientWidth,h=tour.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(tour);size();
+const tmp=new T.Vector3();
+function loop(){
+  if(flatOn)return;requestAnimationFrame(loop);if(!cur)return;
+  const r=T.MathUtils.degToRad;const dir=new T.Vector3(Math.cos(r(lat))*Math.cos(r(lon)),Math.sin(r(lat)),Math.cos(r(lat))*Math.sin(r(lon)));
+  cam.lookAt(tmp.copy(cam.position).add(dir));try{R.render(scene,cam)}catch(e){flatOn||flat();return}if(R.getContext().isContextLost&&R.getContext().isContextLost()){flat();return}
+  const w=tour.clientWidth,h=tour.clientHeight;
+  for(const[el,p]of labels){if(el.hidden&&el.dataset.d)continue;const v=p.clone().project(cam);const vis=v.z<1&&v.z>-1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;
+    if(!vis){el.style.display='none';continue}el.style.display='';el.style.left=((v.x+1)/2*w)+'px';el.style.top=((1-v.y)/2*h)+'px'}
+  cone();
+}
+loop();
+go('entry');setTimeout(()=>{if(!cur&&!flatOn)flat()},12000);
+}
+}
+</script>
+</body>
+</html>
