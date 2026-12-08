@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terasos atnaujinimas – Romainiai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1011;--card:#1c1f22;--line:#2c3034;--ink:#f2efe9;--mute:#9da3a8;--acc:#d9a066}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}.wrap{max-width:1280px;margin:0 auto;padding:0 max(3vw,14px)}
+header{position:sticky;top:0;z-index:5;background:rgba(15,16,17,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:58px}header a{text-decoration:none;font-weight:700}
+h1{font-size:clamp(30px,4.5vw,54px);letter-spacing:-.02em;line-height:1.05;margin:40px 0 10px}h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.02em;margin:56px 0 12px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:40px 0 0}
+.lead{color:var(--mute);max-width:70ch;font-size:clamp(16px,1.6vw,19px)}
+.ba{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/9;margin-top:24px;user-select:none;touch-action:pan-y;background:#000}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ba .after{clip-path:inset(0 0 0 var(--x,50%))}
+.ba .h{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.5)}
+.ba .h::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#111;border-radius:999px;padding:6px 10px;font-weight:800}
+.ba .t{position:absolute;top:14px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.55);font-size:13px;font-weight:700}.ba .t.l{left:14px}.ba .t.r{right:14px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.seg{display:flex;gap:8px;margin-top:12px}.seg button{all:unset;cursor:pointer;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-weight:700;font-size:14px}.seg button.on{border-color:#b4521f;background:#2a1f15}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.k b{display:block;font-size:24px;font-weight:800}.k span{color:var(--mute);font-size:13px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin-top:16px}
+table{width:100%;border-collapse:collapse;min-width:860px}th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:#1c1f22;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+td small{display:block;color:var(--mute);font-size:13px;margin-top:3px;max-width:62ch}.n{text-align:right;white-space:nowrap}
+.v{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--c);color:var(--c);white-space:nowrap}
+tfoot th{background:#241c15;font-size:16px}tfoot tr.tot th{background:#3a2a1b;font-size:18px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.c{padding:16px 18px;border:1px solid #3d2f22;border-radius:14px;background:#17130f}.c.me{border-color:#b4521f;background:linear-gradient(160deg,#3a2a1b,#1d1712)}
+.c b{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.c span{display:block;font-size:clamp(24px,3.4vw,36px);font-weight:800}.c small{color:var(--mute)}
+ul.n2{color:#d5d1ca;padding-left:20px}ul.n2 li{margin:0 0 8px}
+.fine{color:var(--mute);font-size:13px;margin:18px 0 70px;max-width:90ch}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sum{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.tw table thead{display:none}.tw table,.tw tbody,.tw tfoot,.tw tr{display:block;min-width:0!important;width:100%}.tw td{white-space:normal!important}.tw td small{display:block}.tw{overflow-x:visible}.tw tr{border-bottom:1px solid var(--line);padding:12px 14px}.tw td{display:inline-block;border:0!important;padding:4px 14px 4px 0!important;text-align:left!important}.tw td:first-child{display:block}.tw td[data-l]::before{content:attr(data-l)": ";color:var(--mut,#999);font-size:12px}}
+</style></head><body>
+<header><div class="wrap"><a href="index.html">← Pirtis Romainiuose</a><a href="palyginimas.html">Pirties sąmatos</a></div></header>
+<main class="wrap">
+<p class="eyebrow">Terasos atnaujinimas</p>
+<h1>24 m² terasa → 36 m²</h1>
+<p class="lead">Esama 6 × 4 m terasa praplečiama 3 × 4 m į kairę iki krūmo. Grindys iš antracito spalvos termo pušies, stogelio konstrukcija paliekama, jo danga keičiama skaidriu „Diamond“ polikarbonatu, įrengiamas LED apšvietimas. Tempkite slankiklį: kairėje dabar, dešinėje po atnaujinimo.</p>
+<div class="ba" id="ba"><img src="img/terasa-pries.jpg" alt="Terasa dabar"><img class="after" id="aft" src="img/terasa-po-diena.jpg" alt="Terasa po atnaujinimo"><div class="h"></div><span class="t l">Dabar</span><span class="t r" id="rt">Po atnaujinimo, dieną</span><input type="range" min="0" max="100" value="50" aria-label="Palyginti prieš ir po"></div>
+<div class="seg"><button type="button" class="on" data-s="img/terasa-po-diena.jpg" data-l="Po atnaujinimo, dieną">Dieną</button><button type="button" data-s="img/terasa-po-vakare.jpg" data-l="Po atnaujinimo, vakare">Vakare su LED</button></div>
+<div class="grid">
+<div class="k"><b>36 m²</b><span>grindys 9 × 4 m (esama 6 × 4 + praplėtimas 3 × 4)</span></div>
+<div class="k"><b>24 m²</b><span>stogelis, konstrukcija paliekama</span></div>
+<div class="k"><b>6 m</b><span>laiptas po stogeliu, 35–40 cm gylio</span></div>
+<div class="k"><b>25 m</b><span>LED 2700 K, 3 zonos, valdymas telefonu</span></div>
+</div>
+<h2>Gautos sąmatos patikra: tik medžiagos</h2>
+<p class="lead">Patikrinau kiekvieną medžiagų eilutę pagal Lietuvos el. parduotuves. Darbų dalies nevertinau. Didžioji dalis eilučių teisingos, bet trys eilutės per mažos (lentų kiekis, poliai, LED), o trijų pozicijų visai trūksta.</p>
+<div class="tw"><table><thead><tr><th>Pozicija ir vertinimas</th><th class="n">Jų sąmata, €</th><th class="n">Mano kiekis</th><th class="n">Mano suma</th><th>Išvada</th></tr></thead>
+<tbody><tr><td><b>Termomedienos lentos 26×140 AB</b><small>Kaina teisinga: 29,90–34,51 €/m². Kiekis per mažas: 36 m² grindų + laiptas (pakopa 2,4 m² ir pakylė 1,1 m²) + praplėtimo kraštų apdaila ≈1,1 m² = 40,6 m², o su ≈8 % atliekų (4,2 m lentos 4 m gyliui) ≈44 m², ne 41. <a href="https://mdsterasos.lt/produktas/termo-terasine-lenta-plati-ab-26x140x4200/" target="_blank" rel="noopener">MDS Terasos ↗</a> <a href="https://medziosandelis.eu/product/terasines-lentos-rw-26x140x4200-tl-termo-ab/" target="_blank" rel="noopener">Medžio sandėlis ↗</a></small></td><td class="n" data-l="Jų sąmata">1 300–1 450</td><td class="n" data-l="Mano kiekis">≈44 m²</td><td class="n" data-l="Mano suma"><b>1 420 €</b></td><td><span class="v" style="--c:#d9b45f">Kaina teisinga, kiekis per mažas</span></td></tr><tr><td><b>Antracito spalvos alyva</b><small>Termomedieną verta alyvuoti iš visų keturių pusių prieš montavimą, o paviršių dar vienu sluoksniu. Tai ≈2,2 karto daugiau ploto nei viršus: ≈9 l po ≈30 €/l. </small></td><td class="n" data-l="Jų sąmata">150–260</td><td class="n" data-l="Mano kiekis">≈9 l</td><td class="n" data-l="Mano suma"><b>270 €</b></td><td><span class="v" style="--c:#e08a5c">Per mažai</span></td></tr><tr><td><b>Lentų tvirtinimas</b><small>Nerūdijančio plieno A2 varžtams pakanka. Jei norite paslėpto tvirtinimo su apkabomis, reikia +150 €. </small></td><td class="n" data-l="Jų sąmata">130–230</td><td class="n" data-l="Mano kiekis">≈1 100 vnt.</td><td class="n" data-l="Mano suma"><b>160 €</b></td><td><span class="v" style="--c:#7fb77e">Teisinga</span></td></tr><tr><td><b>Praplėtimo karkasas (sijos 12–16 m, tašai 35–45 m)</b><small>Kiekis teisingas: tašai kas 400 mm per 4 m = 11 vnt. × 3 m, sijos 3–4 eilės × 4 m. Impregnuoti 45×145 ≈4,5 €/m, sijos ≈9 €/m. </small></td><td class="n" data-l="Jų sąmata">220–380</td><td class="n" data-l="Mano kiekis">≈16 + 40 m</td><td class="n" data-l="Mano suma"><b>330 €</b></td><td><span class="v" style="--c:#7fb77e">Teisinga</span></td></tr><tr><td><b>Sraigtiniai poliai 9–12 vnt.</b><small>Už 13–23 € parduodami ploni (1,8 mm sienelės) tvoros stulpų įvarai. Jie netinka terasos sijoms. Konstrukciniai 76 mm, 1,5–2 m poliai su galvute kainuoja ≈35–50 €. <a href="https://www.kaina24.lt/s/isukamas-sraigtinis-polis/" target="_blank" rel="noopener">kaina24: įvarai ↗</a></small></td><td class="n" data-l="Jų sąmata">150–300</td><td class="n" data-l="Mano kiekis">10 vnt.</td><td class="n" data-l="Mano suma"><b>400 €</b></td><td><span class="v" style="--c:#e08a5c">Per mažai</span></td></tr><tr><td><b>Skalda ir geotekstilė</b><small>Teisinga. </small></td><td class="n" data-l="Jų sąmata">70–140</td><td class="n" data-l="Mano kiekis">1 m³ + 15 m²</td><td class="n" data-l="Mano suma"><b>100 €</b></td><td><span class="v" style="--c:#7fb77e">Teisinga</span></td></tr><tr><td><b>Laipto ir kraštų konstrukcija</b><small>Teisinga. </small></td><td class="n" data-l="Jų sąmata">120–230</td><td class="n" data-l="Mano kiekis">6 m + 7 m</td><td class="n" data-l="Mano suma"><b>180 €</b></td><td><span class="v" style="--c:#7fb77e">Teisinga</span></td></tr><tr><td><b>Diamond polikarbonatas 2,8 mm (7 lakštai)</b><small>Kaina patvirtinta: 23,28–24,00 €/m² (Tagman, Varle, Amona). 7 lakštai po 1050 × 4000 mm = 29,4 m² ≈706 €. Viršutinė riba (≈1 050 €) būtų tik tuo atveju, jei gegnės ilgesnės nei 4 m ir reikėtų 6 m lakštų. Išmatuokite. <a href="https://www.kaina24.lt/s/polikarbonatas-banguotas/" target="_blank" rel="noopener">kaina24 ↗</a></small></td><td class="n" data-l="Jų sąmata">700–1 050</td><td class="n" data-l="Mano kiekis">7 × 4 m</td><td class="n" data-l="Mano suma"><b>706 €</b></td><td><span class="v" style="--c:#7fb77e">Teisinga</span></td></tr><tr><td><b>Stogelio tvirtinimai ir sandarinimas</b><small>Varžtai su EPDM poveržlėmis, bangų užpildai, sienos nuolaja. Teisinga. </small></td><td class="n" data-l="Jų sąmata">130–260</td><td class="n" data-l="Mano kiekis"></td><td class="n" data-l="Mano suma"><b>180 €</b></td><td><span class="v" style="--c:#7fb77e">Teisinga</span></td></tr><tr><td><b>LED juostos, profiliai, maitinimas, valdikliai</b><small>Per mažai: tik COB IP67 juosta kainuoja ≈6–10 €/m (150–250 €), lauko antracito profiliai ≈6–12 €/m (150–300 €). Dar reikia 2 IP67 maitinimo šaltinių (70–120 €), 3 zonų valdymo telefonu (60–120 €), kabelių ir jungčių (≈50 €). <a href="https://lemona.lt/en/led-strip-24vdc-12w-m-cob-480led-m-1200lm-warm-white-3000k-ip67-hermetic-180-lemlux.html" target="_blank" rel="noopener">Lemona (COB IP67) ↗</a></small></td><td class="n" data-l="Jų sąmata">250–500</td><td class="n" data-l="Mano kiekis">25 m, 3 zonos</td><td class="n" data-l="Mano suma"><b>600 €</b></td><td><span class="v" style="--c:#e08a5c">Per mažai</span></td></tr><tr><td><b>Neįtraukta: EPDM juosta ant tašų</b><small>Kiekis numatytas, bet kaina nepriskaičiuota. </small></td><td class="n" data-l="Jų sąmata">—</td><td class="n" data-l="Mano kiekis">45 m</td><td class="n" data-l="Mano suma"><b>45 €</b></td><td><span class="v" style="--c:#e08a5c">Trūksta</span></td></tr><tr><td><b>Neįtraukta: karkaso tvirtinimai</b><small>Sijų pakabos, kampai, konstrukciniai varžtai. </small></td><td class="n" data-l="Jų sąmata">—</td><td class="n" data-l="Mano kiekis"></td><td class="n" data-l="Mano suma"><b>110 €</b></td><td><span class="v" style="--c:#e08a5c">Trūksta</span></td></tr><tr><td><b>Neįtraukta: esamo karkaso papildymas</b><small>Termo pušiai 26 mm tašai turi būti kas ≤400 mm. Seni karkasai dažnai daryti kas 500–600 mm. Tokiu atveju reikės papildomų tašų. Patikrinkite prieš užsakant. </small></td><td class="n" data-l="Jų sąmata">—</td><td class="n" data-l="Mano kiekis">≈30 m</td><td class="n" data-l="Mano suma"><b>135 €</b></td><td><span class="v" style="--c:#e08a5c">Trūksta</span></td></tr></tbody>
+<tfoot><tr><th>Medžiagos iš viso</th><th class="n">3 220–4 800</th><th></th><th class="n">4 636 €</th><th></th></tr>
+<tr class="tot"><th>Su 7 % rezervu</th><th class="n"></th><th></th><th class="n">4 961 €</th><th></th></tr></tfoot></table></div>
+<div class="sum">
+<div class="c"><b>Jų medžiagos (vidurkis)</b><span>≈4 010 €</span><small>intervalas 3 220–4 800 €</small></div>
+<div class="c me"><b>Mano skaičiavimas</b><span>4 961 €</span><small>4 636 € + 7 % rezervas</small></div>
+<div class="c"><b>Skirtumas</b><span>+951 €</span><small>daugiausia dėl LED, polių ir trūkstamų pozicijų</small></div>
+</div>
+<h2>Prieš užsakant patikrinti</h2>
+<ul class="n2">
+<li>Esamo karkaso tašų žingsnį. Jei didesnis nei 400 mm, reikės papildomų tašų (įtraukta 135 €).</li>
+<li>Gegnių ilgį ir stogelio nuolydį: nuo to priklauso, ar tiks 4 m polikarbonato lakštai (≈706 €), ar reikės 6 m lakštų (≈1 030 €). Polikarbonatui reikia ≥5° nuolydžio ir grebėstų kas ≤0,8–1,0 m.</li>
+<li>Praplėtimo plotį iki krūmo. Jei bus ne 3 m, o pvz. 3,5 m, lentų, karkaso ir polių kiekiai didėja ≈17 %.</li>
+<li>Spalvą. Natūrali termo pušis, alyvuota antracito alyva, saulėje šviesėja ir ją reikia atnaujinti kas 1–2 metus. Gamykliškai dažytos lentos kainuoja ≈10–15 €/m² brangiau, bet spalvą laiko ilgiau.</li>
+</ul>
+<p class="fine">Kainos su PVM, surinktos 2026-12-08. Vizualizacijos pateiktos užsakovo, jos iliustracinės. Darbų kainų nevertinau, nes reikia konkretaus rangovo pasiūlymo pagal esamos konstrukcijos būklę.</p>
+</main>
+<script>
+const ba=document.getElementById('ba'),r=ba.querySelector('input');r.addEventListener('input',()=>ba.style.setProperty('--x',r.value+'%'));
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('aft').src=b.dataset.s;document.getElementById('rt').textContent=b.dataset.l;}));
+</script>
+</body></html>
